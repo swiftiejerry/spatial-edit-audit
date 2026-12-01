@@ -5,9 +5,9 @@
   "publication_date": "2026-11-20",
   "creators": [
     {
-      "name": "Zuo, Diandian",
-      "affiliation": "Shenzhen MSU-BIT University",
-      "orcid": ""
+      "name": "Zuo, Dian-Dian",
+      "affiliation": "Faculty of Engineering, Shenzhen MSU-BIT University",
+      "orcid": "0009-0008-7240-5791"
     }
   ],
   "license": "MIT",
@@ -23,9 +23,9 @@
   ],
   "related_identifiers": [
     {
-      "relation": "isSupplementTo",
-      "identifier": "https://zenodo.org/records/24388258",
-      "resource_type": "publication-preprint"
+      "relation": "isDerivedFrom",
+      "identifier": "https://github.com/swiftiejerry/spatial-edit-audit",
+      "resource_type": "software"
     }
   ],
   "communities": [],

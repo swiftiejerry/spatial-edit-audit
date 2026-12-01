@@ -118,18 +118,18 @@ OPENBLAS_NUM_THREADS=1 python scripts/run_counterfactual_audit.py
 
 If you use this software, please cite:
 
-Diandian Zuo. (2026). spatial-edit-audit: controlled simulation and counterfactual audit toolkit for selective local spatial multi-omics edits (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24389148
+Dian-Dian Zuo. (2026). spatial-edit-audit: controlled simulation and counterfactual audit toolkit for selective local spatial multi-omics edits (v1.0.0). Zenodo. https://doi.org/10.5281/zenodo.24389148
 
 ```bibtex
 @software{zuo2026spatialeditaudit,
-  author = {Zuo, Diandian},
+  author = {Zuo, Dian-Dian},
   title = {spatial-edit-audit: controlled simulation and counterfactual audit toolkit for selective local spatial multi-omics edits},
   year = {2026},
   version = {1.0.0},
   month = nov,
   publisher = {Zenodo},
   doi = {10.5281/zenodo.24389148},
-  url = {https://github.com/swiftiejerry/spatial-edit-audit}
+  url = {https://github.com/swiftiejerry/spatial-edit-audit},
   note = {Concept DOI 10.5281/zenodo.24389147}
 }
 ```

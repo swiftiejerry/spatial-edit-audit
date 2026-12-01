@@ -2,7 +2,9 @@
 
 from __future__ import annotations
 
+import argparse
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -25,7 +27,25 @@ from spatial_edit_audit import (  # noqa: E402
 from spatial_edit_audit.contrast import build_contrast_operator, score_candidate_pool_fast  # noqa: E402
 
 
-def verify_all() -> dict[str, object]:
+def _assert_json_close(actual: object, expected: object, path: str = "root") -> None:
+    if isinstance(actual, dict) and isinstance(expected, dict):
+        if set(actual.keys()) != set(expected.keys()):
+            raise AssertionError(f"Key mismatch at {path}: {set(actual.keys())} != {set(expected.keys())}")
+        for key in actual:
+            _assert_json_close(actual[key], expected[key], f"{path}.{key}")
+    elif isinstance(actual, (list, tuple)) and isinstance(expected, (list, tuple)):
+        if len(actual) != len(expected):
+            raise AssertionError(f"Length mismatch at {path}: {len(actual)} != {len(expected)}")
+        for idx, (a_item, e_item) in enumerate(zip(actual, expected)):
+            _assert_json_close(a_item, e_item, f"{path}[{idx}]")
+    elif isinstance(actual, (int, float)) and not isinstance(actual, bool) and isinstance(expected, (int, float)) and not isinstance(expected, bool):
+        if not math.isclose(float(actual), float(expected), rel_tol=1e-12, abs_tol=1e-12):
+            raise AssertionError(f"Numeric mismatch at {path}: {actual!r} != {expected!r}")
+    elif actual != expected:
+        raise AssertionError(f"Value mismatch at {path}: {actual!r} != {expected!r}")
+
+
+def verify_all(write_summary: bool = False) -> dict[str, object]:
     ref_dir = ROOT / "data" / "reference"
     res_dir = ROOT / "results"
     main_csv = res_dir / "main_cases_720.csv"
@@ -95,12 +115,20 @@ def verify_all() -> dict[str, object]:
         "counterfactual_transitions": cf_summary,
         "secondary_coverage_summary": sec_summary,
     }
-    (res_dir / "verification_summary.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    summary_path = res_dir / "verification_summary.json"
+    if write_summary or not summary_path.exists():
+        summary_path.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    else:
+        expected = json.loads(summary_path.read_text(encoding="utf-8"))
+        _assert_json_close(report, expected)
     return report
 
 
 def main() -> None:
-    report = verify_all()
+    parser = argparse.ArgumentParser(description="Verify frozen CSV/JSON outputs against offline baselines.")
+    parser.add_argument("--write", action="store_true", help="Overwrite results/verification_summary.json instead of read-only parity check.")
+    args = parser.parse_args()
+    report = verify_all(write_summary=args.write)
     print(json.dumps({k: report[k] for k in ("status", "n_spots_total", "n_tiles_total", "calibration_cutoffs_k190")}, indent=2))
     print("min null exact_binomial p =", round(report["null_calibration_betabinomial"]["min"]["exact_binomial_p_naive"], 6),
           "| betabinomial p =", round(report["null_calibration_betabinomial"]["min"]["betabinomial_p_pooled"], 6))
