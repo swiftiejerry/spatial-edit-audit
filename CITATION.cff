@@ -3,11 +3,11 @@ message: "If you use this software, please cite it as below."
 type: software
 title: "spatial-edit-audit: controlled simulation and counterfactual audit toolkit for selective local spatial multi-omics edits"
 abstract: "A deterministic, annotation-blind testbed for evaluating selective local editors on spatial multi-omics sections. Built on four public tissue sections (11,888 spots; 593 candidate tiles), it isolates channel-aggregation versus unilateral decoys, batch-quota coupling, single-pool split-conformal calibration, and static-reference circularity, and ships scripts that reproduce every frozen table from offline baselines."
-version: 1.0.0
-date-released: "2026-11-20"
+version: 1.0.1
+date-released: "2026-12-02"
 license: MIT
 repository-code: "https://github.com/swiftiejerry/spatial-edit-audit"
-doi: "10.5281/zenodo.24389148"
+doi: "10.5281/zenodo.24389147"
 keywords:
   - spatial multi-omics
   - selective prediction
@@ -19,5 +19,5 @@ authors:
   - family-names: Zuo
     given-names: Dian-Dian
     affiliation: Faculty of Engineering, Shenzhen MSU-BIT University
-    email: zuodiandian2@qq.com
+    email: 1120230636@smbu.edu.cn
     orcid: "https://orcid.org/0009-0008-7240-5791"
